@@ -4691,9 +4691,12 @@ or something incompatible in 3rd party libraries.</p>
 <h2 id="building-on-linux">Building on Linux</h2>
 <p>If your distribution already has a packaged FluidSynth, you may simply install it using the package manager, 
 <a href="../Download/#distributions">as described here</a>. You can also grab the build dependencies automatically by running a command such as </p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>build-dep<span class="w"> </span>fluidsynth<span class="w"> </span>--no-install-recommends
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Debian/Ubuntu</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>build-dep<span class="w"> </span>fluidsynth<span class="w"> </span>--no-install-recommends
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># openSUSE</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>sudo<span class="w"> </span>zypper<span class="w"> </span>source-install<span class="w"> </span>--build-deps-only<span class="w"> </span>fluidsynth
 </span></code></pre></div>
-<p>which should work under Debian/Ubuntu. To build from source please follow the <a href="#common-tips-for-compiling-from-source">common tips</a>.</p>
+<p>which should work under Debian/Ubuntu and openSUSE (with the source repository enabled). To build from source please follow the <a href="#common-tips-for-compiling-from-source">common tips</a>.</p>
 <h3 id="note">Note</h3>
 <p>After (un)installation (with <code>sudo make install</code> or <code>sudo make uninstall</code>) you might need update the dynamic linker cache by running <code>sudo ldconfig</code> or you'll end up with a new executable calling the old library! You are experiencing some <code>error while loading shared libraries: libfluidsynth.so</code>? Update the linker cache as well! No root permission? Set the <code>LD_LIBRARY_PATH</code> environment variable to include the path where you've installed libfluidsynth.so, like</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/usr/local/lib:<span class="nv">$LD_LIBRARY_PATH</span>
