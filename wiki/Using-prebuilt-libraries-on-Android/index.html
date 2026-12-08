@@ -1570,6 +1570,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="CMake example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-find_packagefluidsynth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Using <code>find_package(FluidSynth)</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importing-the-libraries-manually" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Importing the libraries manually
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -3832,6 +3860,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="CMake example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-find_packagefluidsynth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Using <code>find_package(FluidSynth)</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#importing-the-libraries-manually" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Importing the libraries manually
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -4049,48 +4105,58 @@
 
 
 <h1 id="using-prebuilt-libraries-on-android">⚙️ Using prebuilt libraries on Android</h1>
-<p>When linking against FluidSynth on Android builds, you have to link not only fluidsynth.so but also all the other libraries that are included in the release, and some that are not included but are part of the Android NDK such as OpenMP. If you fail to do so your project may compile, but will fail at runtime because of missing dependencies.</p>
+<p>When linking against FluidSynth on Android builds, you have to package and link not only <code>libfluidsynth.so</code>, but also all the other shared libraries included in the release (<code>fluidsynth-&lt;version&gt;-android24.zip</code>), as well as <code>libc++_shared.so</code> from the Android NDK (the prebuilt binaries target API 24+, are aligned for 16 KB page sizes, use the <code>c++_shared</code> STL, and are built without OpenMP). If you fail to do so your project may compile, but will fail at runtime because of missing dependencies.</p>
 <h2 id="cmake-example">CMake example</h2>
+<h3 id="using-find_packagefluidsynth">Using <code>find_package(FluidSynth)</code></h3>
+<p>The release archive includes FluidSynth's CMake config files under <code>lib/&lt;abi&gt;/cmake/fluidsynth</code> (and <code>pkg-config</code> files under <code>lib/&lt;abi&gt;/pkgconfig/fluidsynth.pc</code>, covering FluidSynth itself without dependency metadata or static pkg-config linking):</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">set</span><span class="p">(</span><span class="s">FLUIDSYNTH_ROOT</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/../fluidsynth</span><span class="p">)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">find_package</span><span class="p">(</span><span class="s">FluidSynth</span><span class="w"> </span><span class="s">REQUIRED</span><span class="w"> </span><span class="s">CONFIG</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="s">PATHS</span><span class="w"> </span><span class="o">${</span><span class="nv">FLUIDSYNTH_ROOT</span><span class="o">}</span><span class="s">/lib/</span><span class="o">${</span><span class="nv">CMAKE_ANDROID_ARCH_ABI</span><span class="o">}</span><span class="s">/cmake/fluidsynth</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="s">NO_DEFAULT_PATH</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="s">NO_CMAKE_FIND_ROOT_PATH</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">your_project</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">FluidSynth::libfluidsynth</span><span class="p">)</span>
+</span></code></pre></div>
+<p>If you also use <code>libfluidsynth-assetloader.so</code>, import it as a <code>SHARED IMPORTED</code> library and link it as well. Make sure all <code>.so</code> files from <code>lib/&lt;abi&gt;/</code> are packaged into your APK's <code>jniLibs/&lt;abi&gt;/</code> directory, and enable <code>-DANDROID_STL=c++_shared</code> in your Gradle/NDK build so <code>libc++_shared.so</code> is packaged too.</p>
+<h3 id="importing-the-libraries-manually">Importing the libraries manually</h3>
 <ol>
 <li>
 <p>Add the fluidsynth library
-<div class="language-cmake highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">  </span><span class="nb">add_library</span><span class="p">(</span><span class="s">libfluidsynth</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">IMPORTED</span><span class="p">)</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nb">set</span><span class="p">(</span><span class="s">SHARED_LIBRARY_SO</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/../fluidsynth/lib/</span><span class="o">${</span><span class="nv">CMAKE_ANDROID_ARCH_ABI</span><span class="o">}</span><span class="s">/libfluidsynth.so</span><span class="p">)</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">libfluidsynth</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">IMPORTED_LOCATION</span><span class="w"> </span><span class="o">${</span><span class="nv">SHARED_LIBRARY_SO</span><span class="o">}</span><span class="p">)</span>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w">  </span><span class="nb">add_library</span><span class="p">(</span><span class="s">libfluidsynth</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">IMPORTED</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nb">set</span><span class="p">(</span><span class="s">SHARED_LIBRARY_SO</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/../fluidsynth/lib/</span><span class="o">${</span><span class="nv">CMAKE_ANDROID_ARCH_ABI</span><span class="o">}</span><span class="s">/libfluidsynth.so</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">libfluidsynth</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">IMPORTED_LOCATION</span><span class="w"> </span><span class="o">${</span><span class="nv">SHARED_LIBRARY_SO</span><span class="o">}</span><span class="p">)</span>
 </span></code></pre></div></p>
 </li>
 <li>
 <p>Add the dependencies included in the release
-<div class="language-cmake highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="w">    </span><span class="nb">add_library</span><span class="p">(</span><span class="s">libfluidsynth-assetloader</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">IMPORTED</span><span class="p">)</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">libfluidsynth-assetloader</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">IMPORTED_LOCATION</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/../fluidsynth/lib/</span><span class="o">${</span><span class="nv">CMAKE_ANDROID_ARCH_ABI</span><span class="o">}</span><span class="s">/libfluidsynth-assetloader.so</span><span class="p">)</span>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">    </span><span class="nb">add_library</span><span class="p">(</span><span class="s">libfluidsynth-assetloader</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">IMPORTED</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">libfluidsynth-assetloader</span><span class="w"> </span><span class="s">PROPERTIES</span><span class="w"> </span><span class="s">IMPORTED_LOCATION</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/../fluidsynth/lib/</span><span class="o">${</span><span class="nv">CMAKE_ANDROID_ARCH_ABI</span><span class="o">}</span><span class="s">/libfluidsynth-assetloader.so</span><span class="p">)</span>
 </span></code></pre></div></p>
 </li>
 </ol>
-<p>Repeat the process with all the dependencies included (libFLAC, liboboe, libopus...).</p>
+<p>Repeat the process with all the dependencies included (<code>libFLAC</code>, <code>liboboe</code>, <code>libogg</code>, <code>libopus</code>, <code>libsndfile</code>, <code>libvorbis</code>, <code>libvorbisenc</code>, <code>libvorbisfile</code>).</p>
 <ol>
 <li>
-<p>Add the dependencies included in Android NDK (OpenMP)
-<div class="language-cmake highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">find_package</span><span class="p">(</span><span class="s">OpenMP</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
-</span></code></pre></div></p>
+<p>Make sure your app uses the shared C++ STL (<code>-DANDROID_STL=c++_shared</code> in Gradle's <code>externalNativeBuild.cmake.arguments</code>) so the NDK packages <code>libc++_shared.so</code> into your APK.</p>
 </li>
 <li>
 <p>Put the pieces together under a single library
 <div class="language-cmake highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">    </span><span class="nb">add_library</span><span class="p">(</span><span class="s">fluidsynth</span><span class="w"> </span><span class="s">INTERFACE</span><span class="p">)</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">fluidsynth</span><span class="w"> </span><span class="s">INTERFACE</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="s">libFLAC</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">        </span><span class="s">libfluidsynth-assetloader</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="s">liboboe</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="s">libogg</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">        </span><span class="s">libopus</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">        </span><span class="s">libpcre</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="s">libpcreposix</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="s">libsndfile</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="s">libvorbis</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="s">libvorbisenc</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="s">libvorbisfile</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="s">libfluidsynth</span>
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">        </span><span class="s">OpenMP::OpenMP_CXX</span>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="nb">target_include_directories</span><span class="p">(</span><span class="s">fluidsynth</span><span class="w"> </span><span class="s">INTERFACE</span><span class="w"> </span><span class="o">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="o">}</span><span class="s">/../fluidsynth/include</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">fluidsynth</span><span class="w"> </span><span class="s">INTERFACE</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">        </span><span class="s">libFLAC</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="s">libfluidsynth-assetloader</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="s">liboboe</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">        </span><span class="s">libogg</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">        </span><span class="s">libopus</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="s">libsndfile</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="s">libvorbis</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">        </span><span class="s">libvorbisenc</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="s">libvorbisfile</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="s">libfluidsynth</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">    </span><span class="p">)</span>
 </span></code></pre></div></p>
 </li>
 <li>

@@ -1568,17 +1568,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#android-ndk" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Android NDK
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -3929,17 +3918,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#android-ndk" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Android NDK
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -4198,60 +4176,60 @@
 <h2 id="preface">Preface</h2>
 <p>So, you want to compile fluidsynth for Android? Are you aware of the fact that fluidsynth is written in C? That means you cannot benefit from nicely portable bytecode, i.e. compile once and deploy for all smartphone architectures and Android versions out there. The code being compiled will be <strong>native</strong> to the device and Android NDK you are targeting. 
 Thus, you will need to deploy fat binaries to your users. You'll have to do this for all architectures and Android versions you want to support!</p>
-<p>fluidsynth is licensed under <strong>LGPL-2.1</strong>; <a href="../LicensingFAQ">make sure you understand what that means</a> when using it in your app!</p>
+<p>fluidsynth is licensed under <strong>LGPL-2.1</strong>; <a href="../LicensingFAQ/">make sure you understand what that means</a> when using it in your app!</p>
 <p>Note that many of fluidsynth's dependencies are licensed under the LGPL, too. If you <strong>statically link</strong> any of them into your proprietary, closed-source app, you violate the LGPL and end up with a serious license infringement!
 Further note that fluidsynth can be optionally compiled with dependencies that are GPL licensed. In this case <strong>fluidsynth and your app become GPL licensed</strong>! If you don't respect those terms and understand its consequences, you are a potential subject to legal prosecution.</p>
 <p>When using the methods and scripts explained here, there is no guarantee of any kind that they work as expected, esp. not in a commercial product. <strong>NO warranty is provided; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE</strong>.</p>
 <p>If, despite all that, you still want to use fluidsynth on Android, ...well thank you, here's a guide that hopefully turns out to be useful and gives you an idea of the cross-compilation process as a whole.</p>
-<p>If you just want to use fluidsynth on Android without going through all the compilation trouble yourself, you may use the build artifacts from the CI build (cf. README.md).</p>
+<p>If you just want to use fluidsynth on Android without going through all the compilation trouble yourself, you may use the prebuilt archives from <a href="https://github.com/FluidSynth/fluidsynth/releases">GitHub Releases</a> or the build artifacts from the CI build (cf. README.md and <a href="../Using-prebuilt-libraries-on-Android/">Using prebuilt libraries on Android</a>).</p>
 <p>If you have questions or need support, contact our mailing list:
 <a href="https://lists.nongnu.org/mailman/listinfo/fluid-dev">https://lists.nongnu.org/mailman/listinfo/fluid-dev</a></p>
 <h2 id="prerequisites">Prerequisites</h2>
 <h4 id="this-guide">This guide...</h4>
 <ul>
 <li>assumes that you are on a Linux machine.</li>
-<li>requires an active internet connection (for downloading dependency libraries).</li>
+<li>requires an active internet connection (for downloading dependency libraries via vcpkg).</li>
 <li>assumes that you have a solid understanding of how to compile C/C++ programs from source under Linux.</li>
-<li>assumes that you know about Autotools, CMake, Make, Clang, GCC, Shell.</li>
+<li>assumes that you know about CMake, Ninja, vcpkg, Clang, Shell.</li>
 <li>recommends that you are a C/C++ programmer (so that you are able to understand and fix compilation errors).</li>
-<li>uses the <a href="https://developer.android.com/ndk/guides/standalone_toolchain">Standalone Toolchain approach of the Android NDK</a>.</li>
-<li>uses clang for compilation as shipped by the Android NDK.</li>
-<li>has been successfully tested for Android NDK r17b and r17c.</li>
-<li>exemplary compiles for <code>arm-eabi</code>.</li>
+<li>uses the CMake toolchain file shipped with the Android NDK (API 24 or newer).</li>
+<li>uses <a href="https://github.com/microsoft/vcpkg">vcpkg</a> to cross-compile fluidsynth's dependencies (<code>oboe</code> and <code>libsndfile</code>).</li>
+<li>uses the same build script as our Android CI (<code>.github/scripts/android-build.sh</code>), currently tested with Android NDK <code>27.3.13750724</code> and vcpkg <code>2026.10.16</code>.</li>
 </ul>
-<h4 id="android-ndk">Android NDK</h4>
-<p>The NDK has a few prerequisites itself. Unfortunately, they don't seem to be documented. E.g. the <code>clang60</code> compiler shipped with the NDK may require <code>libtinfo.so.5</code> to be installed on your host system. So, make sure <code>libncurses5</code> is installed.
-Keep an eye open for errors like</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>android-ndk-toolchain/bin/clang60: error while loading shared libraries: libtinfo.so.5: cannot open shared object file: No such file or directory
-</span></code></pre></div>
-<p>to capture even more missing dependencies that the NDK requires and make sure they are installed on your host system.</p>
 <h2 id="getting-started">Getting started</h2>
 <ul>
 <li>Read the preface above!</li>
 <li><a href="#preface">Seriously, read the preface</a>!!</li>
-<li>Download the Android NDK</li>
-<li>Download <a href="https://gist.github.com/derselbst/885641b86b8bd0e5fd1b1d846d4b286b">fluid-android-prepare.sh</a> and <a href="https://gist.github.com/derselbst/88917bf177d25cfc1067a37b442dd5ff">fluid-android-compile.sh</a></li>
-<li>Open <code>fluid-android-prepare.sh</code> and study it</li>
-<li>Adjust the <code>$DEV</code> and <code>$NDK</code> variables to your needs</li>
-<li>Adjust the target architecture and <code>$ANDROID_API</code> to your needs</li>
-<li>Open the <code>bash</code> shell, source the <code>fluid-android-prepare.sh</code>, make a folder
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">source</span><span class="w"> </span>fluid-android-prepare.sh
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>mkdir<span class="w"> </span><span class="nv">$DEV</span>
+<li>Make sure <code>git</code>, <code>cmake</code>, <code>ninja</code>, <code>pkg-config</code>, and standard host build tools (needed to bootstrap vcpkg) are installed</li>
+<li>Download the Android NDK (e.g. <code>27.3.13750724</code> via Android SDK Manager)</li>
+<li>Check out fluidsynth including its git submodules:
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/FluidSynth/fluidsynth.git
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>fluidsynth
 </span></code></pre></div></li>
-<li>Provide the extracted NDK folder (e.g. android-ndk-r17b) at <code>$NDK</code> (i.e. move it there)</li>
-<li>Move <code>android-prepare.sh</code> and <code>android-compile.sh</code> into <code>$DEV</code></li>
-<li><code>cd $DEV</code></li>
-<li>In the same shell, where you've just sourced <code>fluid-android-prepare.sh</code>, start the build process by
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bash<span class="w"> </span>fluid-android-compile.sh
+<li>Check out <a href="https://github.com/microsoft/vcpkg">vcpkg</a> (e.g. the tag used in <code>.github/workflows/android.yml</code>):
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>--branch<span class="w"> </span><span class="m">2026</span>.10.16<span class="w"> </span>https://github.com/microsoft/vcpkg.git<span class="w"> </span>/path/to/vcpkg
+</span></code></pre></div></li>
+<li>Export the environment variables for your target ABI (<code>armeabi-v7a</code>, <code>arm64-v8a</code>, <code>x86</code>, or <code>x86_64</code>):
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANDROID_NDK_HOME</span><span class="o">=</span>/path/to/android-sdk/ndk/27.3.13750724
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">VCPKG_ROOT</span><span class="o">=</span>/path/to/vcpkg
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ABI</span><span class="o">=</span>arm64-v8a
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Optional overrides (shown with their defaults):</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ANDROID_API</span><span class="o">=</span><span class="m">24</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">BUILD_TYPE</span><span class="o">=</span>RelWithDebInfo
+</span></code></pre></div></li>
+<li>From the fluidsynth repository root, run the three build steps:
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bash<span class="w"> </span>.github/scripts/android-build.sh<span class="w"> </span>build-dependencies
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>bash<span class="w"> </span>.github/scripts/android-build.sh<span class="w"> </span>build-and-install
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>bash<span class="w"> </span>.github/scripts/android-build.sh<span class="w"> </span>package
 </span></code></pre></div></li>
 </ul>
-<p>That's it. All dependencies are downloaded and compiled one after another. No errors should occur. 
-Once done you should end up with a directory <code>$PREFIX</code> containing all binaries needed to run fluidsynth on Android (about 100 MiB on arm-eabi) that you can integrate into your favorite environment or IDE 
-(cf. <a href="../Using-prebuilt-libraries-on-Android/">Using prebuilt libraries on Android</a>).</p>
+<p>That's it. All dependencies (<code>oboe</code> and <code>libsndfile</code> with FLAC/Ogg/Vorbis/Opus support) are downloaded and compiled via vcpkg, followed by fluidsynth and <code>libfluidsynth-assetloader.so</code>. The <code>package</code> step also checks 16 KB ELF page alignment (required for Android 15+).
+Once done you should end up with a directory <code>build/android/${ABI}-api${ANDROID_API}-${BUILD_TYPE}/package</code> (or <code>$ANDROID_BUILD_DIR/package</code> if <code>ANDROID_BUILD_DIR</code> is set) containing all binaries, headers, and CMake/pkg-config files needed to run fluidsynth on Android that you can integrate into your favorite environment or IDE
+(cf. <a href="../Using-prebuilt-libraries-on-Android/">Using prebuilt libraries on Android</a>). Note that <code>libc++_shared.so</code> is not copied into <code>package</code> and must be provided by your app from the NDK.</p>
 <h2 id="if-compilation-of-dependencies-fails">If compilation of dependencies fails</h2>
-<p>Study the output of autotools. Keep an eye open for any warnings that might come up. Also, study autotools <code>config.log</code>. You might try to ask for help at our mailing list. However, preferably you should contact the respective project directly.</p>
+<p>Study the output of vcpkg and the build logs under <code>$VCPKG_ROOT/buildtrees/</code>. You might try to ask for help at our mailing list. However, preferably you should contact the respective project or vcpkg directly.</p>
 <h2 id="if-compilation-of-fluidsynth-fails">If compilation of fluidsynth fails</h2>
-<p>Ask for help at our mailing list. Provide as much information as possible! (Commands, log files, etc.) If you have already identified a bug in fluidsynth's build system or elsewhere, feel free to open a ticket directly here at GitHub.</p>
+<p>Ask for help at our mailing list. Provide as much information as possible! (Commands, log files such as <code>CMakeConfigureLog.yaml</code>, etc.) If you have already identified a bug in fluidsynth's build system or elsewhere, feel free to open a ticket directly here at GitHub.</p>
 
 
 
