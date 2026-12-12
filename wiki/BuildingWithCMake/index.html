@@ -1739,6 +1739,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Building with Visual Studio on Windows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cmake" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CMake
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visual-studio-developer-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Visual Studio developer prompt
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#building_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Building
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4322,6 +4372,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Building with Visual Studio on Windows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cmake" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CMake
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#visual-studio-developer-prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Visual Studio developer prompt
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Dependencies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#building_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Building
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4781,7 +4881,7 @@ It won't work form the <code>cmd.exe</code> (out-of-the-box).</p>
 │   ├───aclocal
 (...)
 </code></pre></div>
-<p>When installing CMake, make sure to let the installer add CMake to the system <code>PATH</code> environment variable, and create a desktop shortcut icon.</p>
+<p>When installing CMake, consider to let the installer add CMake to the system <code>PATH</code> environment variable for your convenience, and create a desktop shortcut icon.</p>
 <p>Obtain <strong>dsound.h</strong> and copy it to <strong>C:\freesw\include</strong>. Either install the Microsoft <a href="http://msdn.microsoft.com/en-us/directx/default.aspx">DirectX SDK</a> or alternatively try <a href="http://www.google.com/codesearch?q=dsound.h&amp;hl=en&amp;btnG=Search+Code">Google Code Search</a> to locate a copy of the header file. Some users have mentioned that the header contained in Wine might work.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -4808,21 +4908,42 @@ fluidsynth-x.y.z
 <h2 id="building-with-visual-studio-on-windows">Building with Visual Studio on Windows</h2>
 <p>This approach requires to use Visual Studio 2015 Update 3 or later versions. In case you are forced to use an older version of Visual Studio, follow the preparations of the <a href="#building-with-mingw-on-windows">MinGW approach</a> and refer to our <a href="https://github.com/FluidSynth/fluidsynth/blob/eb132d8196f11f2a84a44ce6076ad8e8b8c75e32/.appveyor.yml#L72-L76">CI build script for Windows</a> for correct CMake invocation.</p>
 <p>You can get Visual Studio Express Community 2017, from <a href="https://www.visualstudio.com/de/vs/visual-studio-express/">Microsoft</a>. <em>Note: the Community 2017 edition supports many languages, but only C/C++ is needed. You don't need special options, just the defaults.</em></p>
-<p>Prepare your build environment with all prerequisites as described in <a href="#building-with-mingw-on-windows">Building with MinGW</a>. Alternatively you can install dependencies using the <a href="https://docs.microsoft.com/en-us/cpp/vcpkg">vcpkg</a> tool:
+<p>The MinGW instructions above do <strong>not</strong> apply to Visual Studio builds; you do not need MinGW, its dependency bundle or its directory layout.</p>
+<h3 id="cmake">CMake</h3>
+<p>No specific version of CMake is required beyond the minimum stated in <a href="#requirements">Build Requirements</a>. You can use either:</p>
+<ul>
+<li>the CMake that ships with Visual Studio 2017 and later (installed with the "C++ CMake tools for Windows" component), or</li>
+<li>a standalone <a href="https://cmake.org/download/">CMake installation</a>.</li>
+</ul>
+<p>Adding CMake to the system <code>PATH</code> is optional and up to your convenience. If you don't add it, use the <a href="#visual-studio-developer-prompt">Visual Studio developer prompt</a>, the Visual Studio IDE, or the CMake GUI. Be aware that a standalone CMake in the system <code>PATH</code> takes precedence over the one bundled with Visual Studio, and may then be unable to find other tools bundled with Visual Studio, such as Git (e.g. when other projects download dependencies via <code>FetchContent</code>).</p>
+<h3 id="visual-studio-developer-prompt">Visual Studio developer prompt</h3>
+<p>Visual Studio installs the shortcuts "Developer Command Prompt for VS" and "Developer PowerShell for VS" (find them in the Start menu, or in Visual Studio via <em>Tools &gt; Command Line</em>). These shells have the Visual Studio compiler, CMake, Ninja and Git on their <code>PATH</code> without modifying the system-wide <code>PATH</code>, so there is no need to install anything else just to run <code>cmake</code> from the command line.</p>
+<h3 id="dependencies">Dependencies</h3>
+<p>All dependencies are optional. For example, you can install them using the <a href="https://docs.microsoft.com/en-us/cpp/vcpkg">vcpkg</a> tool:
 <div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>vcpkg install libsndfile
 </span></code></pre></div></p>
-<p>Run CMake, opening the desktop icon shortcut. </p>
+<h3 id="building_2">Building</h3>
+<p>Using the command line from a <a href="#visual-studio-developer-prompt">Visual Studio developer prompt</a>:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>cd fluidsynth-x.y.z
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>mkdir build
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>cd build
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>cmake ..
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>REM When using vcpkg, pass its toolchain file instead:
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>REM cmake -DCMAKE_TOOLCHAIN_FILE=%VCPKG_INSTALL_PATH%/scripts/buildsystems/vcpkg.cmake ..
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>cmake --build . --config Release
+</span></code></pre></div></p>
+<p>Alternatively, use the CMake GUI or Visual Studio's built-in CMake support:</p>
 <ul>
-<li>Select the appropriate version of Visual Studio you are going to use.</li>
 <li>Select the directory containing FluidSynth sources, and another directory for building.</li>
+<li>Select the appropriate version of Visual Studio you are going to use.</li>
 <li>Click "Configure"</li>
 <li>Press "Generate"</li>
 </ul>
-<p>Go to the build directory, and double-click the file <code>FluidSynth.sln</code>, and build the solution. </p>
+<p>Go to the build directory, and double-click the file <code>FluidSynth.sln</code> (or <code>FluidSynth.slnx</code>), and build the solution. </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>As of fluidsynth 1.1.10 there also exists a vcpkg package:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>vcpkg install fluidsynth
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>vcpkg install fluidsynth
 </span></code></pre></div></p>
 </div>
 <h2 id="building-on-os-x">Building on OS X</h2>
@@ -4833,41 +4954,41 @@ fluidsynth-x.y.z
 <p>Install XCode, "DevSDK.pkg" and "CoreAudioSDK.pkg" packages from your OS X install media. </p>
 <p>Run CMake and start the build as described in section <a href="#common-tips-for-compiling-from-source">Common Tips for compiling from source</a>.</p>
 <p>After a successful build you may optionally install the compiled binaries as superuser:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>make install
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>make install
 </span></code></pre></div>
 <h2 id="cross-compilation">Cross-Compilation</h2>
 <p>In order to cross compile fluidsynth make sure you know about <a href="https://cmake.org/Wiki/CMake_Cross_Compiling">the basics of cross compilation using cmake</a>.</p>
 <p>It is highly recommend to provide cmake with a toolchain file that takes care about basic path handling like where to find the compiler for your target platform. An example toolchain file for compiling for 64-bit Windows using mingw could look like this:</p>
-<div class="language-cmake highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c"># Cross compile toolchain configuration based on:</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c"># https://www.cmake.org/Wiki/CMake_Cross_Compiling</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="c"># the name of the target operating system</span>
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_SYSTEM_NAME</span><span class="w"> </span><span class="s">Windows</span><span class="p">)</span>
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c"># 64 bit mingw-w64 - ADJUST THIS TO YOUR NEEDS!</span>
-</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="nb">SET</span><span class="p">(</span><span class="s">TOOLCHAIN_PREFIX</span><span class="w"> </span><span class="s2">&quot;x86_64-w64-mingw32&quot;</span><span class="p">)</span>
-</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
-</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="c"># compilers to use for C and C++</span>
-</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="nb">FIND_PROGRAM</span><span class="p">(</span><span class="s">CMAKE_C_COMPILER</span><span class="w"> </span><span class="s">NAMES</span><span class="w"> </span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">-gcc</span><span class="p">)</span>
-</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="nb">FIND_PROGRAM</span><span class="p">(</span><span class="s">CMAKE_CXX_COMPILER</span><span class="w"> </span><span class="s">NAMES</span><span class="w"> </span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">-g++</span><span class="p">)</span>
-</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="nb">FIND_PROGRAM</span><span class="p">(</span><span class="s">CMAKE_RC_COMPILER</span><span class="w"> </span><span class="s">NAMES</span><span class="w"> </span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">-windres</span><span class="p">)</span>
-</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="nb">FIND_PROGRAM</span><span class="p">(</span><span class="s">PKG_CONFIG_EXECUTABLE</span><span class="w"> </span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">-pkg-config</span><span class="p">)</span>
-</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>
-</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="c"># path to the target environment</span>
-</span><span id="__span-12-17"><a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_FIND_ROOT_PATH</span><span class="w"> </span><span class="s">/usr/</span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">/sys-root/mingw</span><span class="p">)</span>
-</span><span id="__span-12-18"><a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>
-</span><span id="__span-12-19"><a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="c"># search for programs in the build host directories</span>
-</span><span id="__span-12-20"><a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_FIND_ROOT_PATH_MODE_PROGRAM</span><span class="w"> </span><span class="s">NEVER</span><span class="p">)</span>
-</span><span id="__span-12-21"><a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="c"># for libraries and headers in the target directories</span>
-</span><span id="__span-12-22"><a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_FIND_ROOT_PATH_MODE_INCLUDE</span><span class="w"> </span><span class="s">ONLY</span><span class="p">)</span>
-</span><span id="__span-12-23"><a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_FIND_ROOT_PATH_MODE_LIBRARY</span><span class="w"> </span><span class="s">ONLY</span><span class="p">)</span>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c"># Cross compile toolchain configuration based on:</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="c"># https://www.cmake.org/Wiki/CMake_Cross_Compiling</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="c"># the name of the target operating system</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_SYSTEM_NAME</span><span class="w"> </span><span class="s">Windows</span><span class="p">)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="c"># 64 bit mingw-w64 - ADJUST THIS TO YOUR NEEDS!</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="nb">SET</span><span class="p">(</span><span class="s">TOOLCHAIN_PREFIX</span><span class="w"> </span><span class="s2">&quot;x86_64-w64-mingw32&quot;</span><span class="p">)</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="c"># compilers to use for C and C++</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="nb">FIND_PROGRAM</span><span class="p">(</span><span class="s">CMAKE_C_COMPILER</span><span class="w"> </span><span class="s">NAMES</span><span class="w"> </span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">-gcc</span><span class="p">)</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="nb">FIND_PROGRAM</span><span class="p">(</span><span class="s">CMAKE_CXX_COMPILER</span><span class="w"> </span><span class="s">NAMES</span><span class="w"> </span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">-g++</span><span class="p">)</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="nb">FIND_PROGRAM</span><span class="p">(</span><span class="s">CMAKE_RC_COMPILER</span><span class="w"> </span><span class="s">NAMES</span><span class="w"> </span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">-windres</span><span class="p">)</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="nb">FIND_PROGRAM</span><span class="p">(</span><span class="s">PKG_CONFIG_EXECUTABLE</span><span class="w"> </span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">-pkg-config</span><span class="p">)</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="c"># path to the target environment</span>
+</span><span id="__span-13-17"><a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_FIND_ROOT_PATH</span><span class="w"> </span><span class="s">/usr/</span><span class="o">${</span><span class="nv">TOOLCHAIN_PREFIX</span><span class="o">}</span><span class="s">/sys-root/mingw</span><span class="p">)</span>
+</span><span id="__span-13-18"><a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>
+</span><span id="__span-13-19"><a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a><span class="c"># search for programs in the build host directories</span>
+</span><span id="__span-13-20"><a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_FIND_ROOT_PATH_MODE_PROGRAM</span><span class="w"> </span><span class="s">NEVER</span><span class="p">)</span>
+</span><span id="__span-13-21"><a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a><span class="c"># for libraries and headers in the target directories</span>
+</span><span id="__span-13-22"><a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_FIND_ROOT_PATH_MODE_INCLUDE</span><span class="w"> </span><span class="s">ONLY</span><span class="p">)</span>
+</span><span id="__span-13-23"><a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a><span class="nb">SET</span><span class="p">(</span><span class="s">CMAKE_FIND_ROOT_PATH_MODE_LIBRARY</span><span class="w"> </span><span class="s">ONLY</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Furthermore, fluidsynth's cmake build system heavily relies on using pkg-config. In order to make sure the <code>pkg-config</code> executable of the host system finds the correct libraries for the target platform, set the <code>PKG_CONFIG_LIBDIR</code> environment variable to the path that contains the <code>.pc</code> files for all relevant libraries (and possibly other dependencies you want to build against).</p>
 <p>As usual create a build subdir within fluidsynth's source tree. Invoke cmake and provide the toolchain file by specifying the <code>-DCMAKE_TOOLCHAIN_FILE</code> flag. Additionally consider manually disabling any optional build dependencies that you cannot provide for the target platform.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">cd</span><span class="w"> </span>fluidsynth/
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PKG_CONFIG_LIBDIR</span><span class="o">=</span>/usr/x86_64-w64-mingw32/sys-root/mingw/lib/pkgconfig
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>cmake<span class="w"> </span>-DCMAKE_TOOLCHAIN_FILE<span class="o">=</span>my-fluid-toolchain.cmake<span class="w"> </span>-Denable-libsndfile<span class="o">=</span><span class="m">0</span><span class="w"> </span>-Denable-dbus<span class="o">=</span><span class="m">0</span><span class="w"> </span>-Denable-pulseaudio<span class="o">=</span><span class="m">0</span><span class="w"> </span>-Denable-jack<span class="o">=</span><span class="m">0</span><span class="w"> </span>..
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">cd</span><span class="w"> </span>fluidsynth/
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>mkdir<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PKG_CONFIG_LIBDIR</span><span class="o">=</span>/usr/x86_64-w64-mingw32/sys-root/mingw/lib/pkgconfig
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>cmake<span class="w"> </span>-DCMAKE_TOOLCHAIN_FILE<span class="o">=</span>my-fluid-toolchain.cmake<span class="w"> </span>-Denable-libsndfile<span class="o">=</span><span class="m">0</span><span class="w"> </span>-Denable-dbus<span class="o">=</span><span class="m">0</span><span class="w"> </span>-Denable-pulseaudio<span class="o">=</span><span class="m">0</span><span class="w"> </span>-Denable-jack<span class="o">=</span><span class="m">0</span><span class="w"> </span>..
 </span></code></pre></div>
 <p>If your environment is set up correctly cmake should find the compiler and the C++11 libraries for the target platform and exit successfully.</p>
 <h2 id="installation">Installation</h2>
@@ -4878,7 +4999,7 @@ fluidsynth-x.y.z
 <li><code>fluidsynth_development</code></li>
 </ul>
 <p>Those can be used at install time to selectively install built files. E.g.:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>$ cmake --install build --component fluidsynth_runtime
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>$ cmake --install build --component fluidsynth_runtime
 </span></code></pre></div>
 will install only the shared library, without installing the CLI program or the headers.</p>
 <h2 id="output-library-naming-conventions">Output Library naming conventions</h2>
