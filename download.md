@@ -17,7 +17,7 @@ For Windows, Android and iOS, you can also download and use the automatically bu
 
 ### Code signing policy
 
-Starting with fluidsynth 2.6.4 free code signing is provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+Starting with fluidsynth 2.6.5 free code signing is provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
 The precompiled Windows binaries attached to [GitHub releases](https://github.com/FluidSynth/fluidsynth/releases) are built from the FluidSynth repository by [GitHub Actions](https://github.com/FluidSynth/fluidsynth/blob/master/.github/workflows/windows.yml) and signed by SignPath.
 
