@@ -715,6 +715,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#fluidsynth-264" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FluidSynth 2.6.4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fluidsynth-263" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5307,6 +5318,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#fluidsynth-264" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        FluidSynth 2.6.4
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fluidsynth-263" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -6857,6 +6879,22 @@
 
 
 <h1 id="release-notes">📝 Release Notes</h1>
+<h2 id="fluidsynth-264">FluidSynth 2.6.4</h2>
+<ul>
+<li>Fix a stack-based buffer overflow when built without VLA support (GHSA-8655-24rv-wmqg)</li>
+<li>Fix a heap-based buffer over-read in SF2 sample loading and sample interpolation (GHSA-3h4j-9xqh-rhp2)</li>
+<li>Fix a heap-based buffer over-read when a non-SF3 file flags a sample as Ogg Vorbis compressed (GHSA-98rq-5q6c-cvfm)</li>
+<li>Fix a heap-based buffer over-read allowing remote crash of fluidsynth's server mode (GHSA-6c5g-22m4-4mhh)</li>
+<li>Fix a heap-based buffer over-read in <code>fluid_voice_calculate_pitch()</code> when loading malicious SF2 and DLS files (GHSA-pxcf-p2rm-2g6g)</li>
+<li>Fix a denial of service vulnerability in the MIDI file parser (GHSA-w8v4-vxhr-fc5m)</li>
+<li>Fix a build issue during static linking (#1929, thanks to @heitbaum)</li>
+<li>Fix a build issue when FLAC++ is not present (#1930, thanks to @heitbaum)</li>
+<li>Fix MIDI player sending events from different tracks out of tick order (#1866, thanks to @rayw-lab)</li>
+<li>Performance improvements, esp. for sinc-interpolation (#1826)</li>
+<li>Fix XG &amp; GM2 reset leaving Bank Select MSB inconsistent with the initialized channel type (#1924, thanks to @Yikai-Liao)</li>
+<li>Handle SC-88 System Mode Set as GS reset (#1933, thanks to @yucheng-du)</li>
+<li>Fix unbounded nonsense memory allocations in DLS parser (#1949⁠)</li>
+</ul>
 <h2 id="fluidsynth-263">FluidSynth 2.6.3</h2>
 <ul>
 <li>Fix CVE-2026-111123 (#1900, #1901, GHSA-xx3f-mq9p-5prg)</li>
