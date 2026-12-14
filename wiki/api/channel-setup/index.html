@@ -2595,7 +2595,7 @@
   <a href="#FLUID_CHANNEL_MODE_MASK" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_MASK = (FLUID_CHANNEL_OMNI_OFF | FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_MASK = (int)FLUID_CHANNEL_OMNI_OFF | (int)FLUID_CHANNEL_POLY_OFF</code>
       </span>
     </span>
   </a>
@@ -2606,7 +2606,7 @@
   <a href="#FLUID_CHANNEL_MODE_OMNION_POLY" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_OMNION_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~FLUID_CHANNEL_OMNI_OFF &amp; ~FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_OMNION_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~(int)FLUID_CHANNEL_OMNI_OFF &amp; ~(int)FLUID_CHANNEL_POLY_OFF)</code>
       </span>
     </span>
   </a>
@@ -2617,7 +2617,7 @@
   <a href="#FLUID_CHANNEL_MODE_OMNION_MONO" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_OMNION_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~FLUID_CHANNEL_OMNI_OFF &amp; FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_OMNION_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~(int)FLUID_CHANNEL_OMNI_OFF &amp; (int)FLUID_CHANNEL_POLY_OFF)</code>
       </span>
     </span>
   </a>
@@ -2628,7 +2628,7 @@
   <a href="#FLUID_CHANNEL_MODE_OMNIOFF_POLY" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_OMNIOFF_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(FLUID_CHANNEL_OMNI_OFF &amp; ~FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_OMNIOFF_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)((int)FLUID_CHANNEL_OMNI_OFF &amp; ~(int)FLUID_CHANNEL_POLY_OFF)</code>
       </span>
     </span>
   </a>
@@ -2639,7 +2639,7 @@
   <a href="#FLUID_CHANNEL_MODE_OMNIOFF_MONO" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_OMNIOFF_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(FLUID_CHANNEL_OMNI_OFF | FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_OMNIOFF_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)((int)FLUID_CHANNEL_OMNI_OFF | (int)FLUID_CHANNEL_POLY_OFF)</code>
       </span>
     </span>
   </a>
@@ -4563,7 +4563,7 @@
   <a href="#FLUID_CHANNEL_MODE_MASK" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_MASK = (FLUID_CHANNEL_OMNI_OFF | FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_MASK = (int)FLUID_CHANNEL_OMNI_OFF | (int)FLUID_CHANNEL_POLY_OFF</code>
       </span>
     </span>
   </a>
@@ -4574,7 +4574,7 @@
   <a href="#FLUID_CHANNEL_MODE_OMNION_POLY" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_OMNION_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~FLUID_CHANNEL_OMNI_OFF &amp; ~FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_OMNION_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~(int)FLUID_CHANNEL_OMNI_OFF &amp; ~(int)FLUID_CHANNEL_POLY_OFF)</code>
       </span>
     </span>
   </a>
@@ -4585,7 +4585,7 @@
   <a href="#FLUID_CHANNEL_MODE_OMNION_MONO" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_OMNION_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~FLUID_CHANNEL_OMNI_OFF &amp; FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_OMNION_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~(int)FLUID_CHANNEL_OMNI_OFF &amp; (int)FLUID_CHANNEL_POLY_OFF)</code>
       </span>
     </span>
   </a>
@@ -4596,7 +4596,7 @@
   <a href="#FLUID_CHANNEL_MODE_OMNIOFF_POLY" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_OMNIOFF_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(FLUID_CHANNEL_OMNI_OFF &amp; ~FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_OMNIOFF_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)((int)FLUID_CHANNEL_OMNI_OFF &amp; ~(int)FLUID_CHANNEL_POLY_OFF)</code>
       </span>
     </span>
   </a>
@@ -4607,7 +4607,7 @@
   <a href="#FLUID_CHANNEL_MODE_OMNIOFF_MONO" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        <code>FLUID_CHANNEL_MODE_OMNIOFF_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(FLUID_CHANNEL_OMNI_OFF | FLUID_CHANNEL_POLY_OFF)</code>
+        <code>FLUID_CHANNEL_MODE_OMNIOFF_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)((int)FLUID_CHANNEL_OMNI_OFF | (int)FLUID_CHANNEL_POLY_OFF)</code>
       </span>
     </span>
   </a>
@@ -5380,15 +5380,15 @@
 <p>if flag is set, the basic channel is in omni off state, if not set omni is on </p>
 <h3 id="fluid_basic_channel_modes"><code>fluid_basic_channel_modes</code></h3>
 <p>Indicates the mode a basic channel is set to. </p>
-<h4 id="FLUID_CHANNEL_MODE_MASK"><code>FLUID_CHANNEL_MODE_MASK = (FLUID_CHANNEL_OMNI_OFF | FLUID_CHANNEL_POLY_OFF)</code></h4>
+<h4 id="FLUID_CHANNEL_MODE_MASK"><code>FLUID_CHANNEL_MODE_MASK = (int)FLUID_CHANNEL_OMNI_OFF | (int)FLUID_CHANNEL_POLY_OFF</code></h4>
 <p>Mask Poly and Omni bits of <a href="../channel-setup/#fluid_channel_mode_flags"><code>fluid_channel_mode_flags</code></a>, usually only used internally. </p>
-<h4 id="FLUID_CHANNEL_MODE_OMNION_POLY"><code>FLUID_CHANNEL_MODE_OMNION_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~FLUID_CHANNEL_OMNI_OFF &amp; ~FLUID_CHANNEL_POLY_OFF)</code></h4>
+<h4 id="FLUID_CHANNEL_MODE_OMNION_POLY"><code>FLUID_CHANNEL_MODE_OMNION_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~(int)FLUID_CHANNEL_OMNI_OFF &amp; ~(int)FLUID_CHANNEL_POLY_OFF)</code></h4>
 <p>corresponds to MIDI mode 0 </p>
-<h4 id="FLUID_CHANNEL_MODE_OMNION_MONO"><code>FLUID_CHANNEL_MODE_OMNION_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~FLUID_CHANNEL_OMNI_OFF &amp; FLUID_CHANNEL_POLY_OFF)</code></h4>
+<h4 id="FLUID_CHANNEL_MODE_OMNION_MONO"><code>FLUID_CHANNEL_MODE_OMNION_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(~(int)FLUID_CHANNEL_OMNI_OFF &amp; (int)FLUID_CHANNEL_POLY_OFF)</code></h4>
 <p>corresponds to MIDI mode 1 </p>
-<h4 id="FLUID_CHANNEL_MODE_OMNIOFF_POLY"><code>FLUID_CHANNEL_MODE_OMNIOFF_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(FLUID_CHANNEL_OMNI_OFF &amp; ~FLUID_CHANNEL_POLY_OFF)</code></h4>
+<h4 id="FLUID_CHANNEL_MODE_OMNIOFF_POLY"><code>FLUID_CHANNEL_MODE_OMNIOFF_POLY = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)((int)FLUID_CHANNEL_OMNI_OFF &amp; ~(int)FLUID_CHANNEL_POLY_OFF)</code></h4>
 <p>corresponds to MIDI mode 2 </p>
-<h4 id="FLUID_CHANNEL_MODE_OMNIOFF_MONO"><code>FLUID_CHANNEL_MODE_OMNIOFF_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)(FLUID_CHANNEL_OMNI_OFF | FLUID_CHANNEL_POLY_OFF)</code></h4>
+<h4 id="FLUID_CHANNEL_MODE_OMNIOFF_MONO"><code>FLUID_CHANNEL_MODE_OMNIOFF_MONO = (int)FLUID_CHANNEL_MODE_MASK &amp; (int)((int)FLUID_CHANNEL_OMNI_OFF | (int)FLUID_CHANNEL_POLY_OFF)</code></h4>
 <p>corresponds to MIDI mode 3 </p>
 <h4 id="FLUID_CHANNEL_MODE_LAST"><code>FLUID_CHANNEL_MODE_LAST</code></h4>
 <h3 id="fluid_synth_reset_basic_channel"><code>fluid_synth_reset_basic_channel()</code></h3>
