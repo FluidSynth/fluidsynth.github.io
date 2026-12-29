@@ -5230,7 +5230,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Returns:</strong> <a href="../misc/#FLUID_OK"><code>FLUID_OK</code></a> if the value exists and was successfully duplicated, <a href="../misc/#FLUID_FAILED"><code>FLUID_FAILED</code></a> otherwise </p>
+<p><strong>Returns:</strong> <a href="../misc/#FLUID_OK"><code>FLUID_OK</code></a> if the value exists and was successfully duplicated, <a href="../misc/#FLUID_FAILED"><code>FLUID_FAILED</code></a> otherwise. On failure, including when the setting currently has no (NULL) value, *str is set to NULL. </p>
 <p>Like <a href="../settings/#fluid_settings_copystr"><code>fluid_settings_copystr()</code></a> but allocates a new copy of the string. Caller owns the string and should free it with <a href="../misc/#fluid_free"><code>fluid_free()</code></a> when done using it.</p>
 <div class="admonition tip">
 <p class="admonition-title">Since</p>
