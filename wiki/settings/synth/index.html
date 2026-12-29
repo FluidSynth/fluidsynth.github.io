@@ -5437,6 +5437,10 @@
 <p>FluidSynth has to be compiled with LADSPA support! More information about the LADSPA subsystem can be found in doc/ladspa.md or on the FluidSynth website.</p>
 </div>
 <h2 id="settings_synth_limiter_active"><code>synth.limiter.active</code></h2>
+<div class="admonition tip">
+<p class="admonition-title">Real-time</p>
+<p>This setting can be changed at run time.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -5455,12 +5459,16 @@
 </tr>
 </tbody>
 </table>
-<p>When set to 1 (TRUE) a look-ahead limiter is added at the end of fluidsynth's audio processing chain. This limiter helps to prevent clipping and distortion by limiting the gain of the output signal. </p>
+<p>When set to 1 (TRUE) a look-ahead limiter is added at the end of fluidsynth's audio processing chain. This limiter helps to prevent clipping and distortion by limiting the gain of the output signal. Enabling it at runtime allocates the limiter and introduces its look-ahead delay; disabling it frees the limiter and bypasses the delay immediately. </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The limiter requires FluidSynth to be compiled with Signalsmith Audio Basics support, otherwise any of the limiter related settings will return FLUID_FAILED when attempting to set or get them.</p>
 </div>
 <h2 id="settings_synth_limiter_attack"><code>synth.limiter.attack</code></h2>
+<div class="admonition tip">
+<p class="admonition-title">Real-time</p>
+<p>This setting can be changed at run time.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -5487,8 +5495,12 @@
 </tr>
 </tbody>
 </table>
-<p>When the limiter "sees" an incoming gain-peak, the attack specifies the look-ahead time in milliseconds, i.e. how much time before that peak the output gain will start to be reduced. Higher values allow the limiter to react more smoothly, but also increase latency because the generated audio must be delayed accordingly.</p>
+<p>When the limiter "sees" an incoming gain-peak, the attack specifies the look-ahead time in milliseconds, i.e. how much time before that peak the output gain will start to be reduced. Higher values allow the limiter to react more smoothly, but also increase latency because the generated audio must be delayed accordingly. Changing this setting at runtime cross-fades to the new look-ahead latency, which may cause a brief level fluctuation or transient overshoot (especially when increasing the attack substantially right after enabling the limiter).</p>
 <h2 id="settings_synth_limiter_hold"><code>synth.limiter.hold</code></h2>
+<div class="admonition tip">
+<p class="admonition-title">Real-time</p>
+<p>This setting can be changed at run time.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -5517,6 +5529,10 @@
 </table>
 <p>Specifies the time in milliseconds how long the previously reduced ("damped") output gain is maintained (after the gain-peak has passed), before the limiter begins to return to the normal gain level.</p>
 <h2 id="settings_synth_limiter_link-channels"><code>synth.limiter.link-channels</code></h2>
+<div class="admonition tip">
+<p class="admonition-title">Real-time</p>
+<p>This setting can be changed at run time.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -5545,6 +5561,10 @@
 </table>
 <p>Specifies how closely the limiter gains of all output channels (i.e. the left and right channels of a stereo output) are linked together. A value of 1.0 applies the same gain to all channels, based on the loudest channel. A value of 0.0 lets each channel be limited independently. Intermediate values interpolate between these behaviours.</p>
 <h2 id="settings_synth_limiter_output-limit"><code>synth.limiter.output-limit</code></h2>
+<div class="admonition tip">
+<p class="admonition-title">Real-time</p>
+<p>This setting can be changed at run time.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -5573,6 +5593,10 @@
 </table>
 <p>Specifies the target output limit of the limiter in linear range and therefore the final output level of fluidsynth's synthesized audio. The audio input for the limiter is amplified by the <code>synth.gain</code> setting.</p>
 <h2 id="settings_synth_limiter_release"><code>synth.limiter.release</code></h2>
+<div class="admonition tip">
+<p class="admonition-title">Real-time</p>
+<p>This setting can be changed at run time.</p>
+</div>
 <table>
 <thead>
 <tr>
@@ -5601,6 +5625,10 @@
 </table>
 <p>Specifies the time in milliseconds how quickly the output gain returns towards the normal level after the gain-peak has passed and the hold phase has completed.</p>
 <h2 id="settings_synth_limiter_smoothing-stages"><code>synth.limiter.smoothing-stages</code></h2>
+<div class="admonition tip">
+<p class="admonition-title">Real-time</p>
+<p>This setting can be changed at run time.</p>
+</div>
 <table>
 <thead>
 <tr>
